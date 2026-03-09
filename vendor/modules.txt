@@ -1,0 +1,12 @@
+# github.com/cajoy/hap-sdk-go v0.0.0 => ../hap-sdk-go
+## explicit; go 1.24.0
+github.com/cajoy/hap-sdk-go/agent
+github.com/cajoy/hap-sdk-go/config
+github.com/cajoy/hap-sdk-go/emitter
+github.com/cajoy/hap-sdk-go/llm
+github.com/cajoy/hap-sdk-go/manifest
+github.com/cajoy/hap-sdk-go/memory
+# gopkg.in/yaml.v3 v3.0.1
+## explicit
+gopkg.in/yaml.v3
+# github.com/cajoy/hap-sdk-go => ../hap-sdk-go

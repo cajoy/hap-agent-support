@@ -1,0 +1,45 @@
+llm:
+  provider: "litellm"
+  model: "claude-sonnet"
+  fallback: "ollama/llama3"
+  endpoint: "http://localhost:4000"
+
+memory:
+  state:
+    backend: "memory"
+  store:
+    backend: "sqlite"
+    path: ".hap/memory.db"
+  knowledge:
+    backend: "local"
+    sources:
+      - path: "knowledge/"
+        format: "markdown"
+
+tools:
+  mcp_servers: []
+  functions:
+    - "lookup-customer"
+    - "search-tickets"
+    - "create-ticket"
+
+server:
+  chat:
+    transport: "websocket"
+    path: "/chat"
+    port: 8080
+  a2a:
+    transport: "jsonrpc"
+    path: "/a2a"
+    port: 8080
+
+a2a:
+  enabled: true
+  agent_card:
+    name: "support-agent"
+    description: "AI-powered customer support agent"
+    capabilities: ["resolve-ticket", "customer-history"]
+
+observe:
+  otel_endpoint: null
+  trace_sampling: 1.0

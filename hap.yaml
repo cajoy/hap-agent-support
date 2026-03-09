@@ -1,0 +1,78 @@
+version: "1.0"
+
+agent:
+  name: "support-agent"
+  version: "1.0.0"
+  description: "AI-powered customer support agent — answers questions using your knowledge base"
+  author: "cajoy"
+  license: "Apache-2.0"
+  tags: ["support", "chat", "knowledge-base", "a2a"]
+
+mind:
+  default: "claude-sonnet-4-6"
+  supported: ["claude-*", "gpt-4o", "gemini-*", "ollama/*"]
+
+credentials:
+  required:
+    - name: ANTHROPIC_API_KEY
+      description: "API key for Claude (default LLM provider)"
+  optional:
+    - name: OTEL_ENDPOINT
+      description: "OpenTelemetry collector endpoint"
+    - name: REDIS_URL
+      description: "Redis URL for session state (default: in-memory)"
+
+instructions:
+  path: "/agent/instructions/"
+  format: "markdown"
+  hot_reload: true
+  supported:
+    - "tone_and_style"
+    - "domain_rules"
+    - "forbidden_actions"
+
+activation:
+  mode: "continuous"
+
+interfaces:
+  chat:
+    protocol: "websocket"
+  task:
+    format: "json"
+    schema: "schemas/ticket.json"
+  human_feedback:
+    async: true
+
+a2a:
+  enabled: true
+  capabilities:
+    - name: "resolve-ticket"
+      input: "json"
+      description: "Handle a customer support ticket end-to-end"
+    - name: "customer-history"
+      input: "json"
+      description: "Return recent support history for a customer"
+  accepts: ["task", "query"]
+
+reporting:
+  default: "stdout"
+  adapters:
+    - name: "otel"
+      config_env: "OTEL_ENDPOINT"
+
+conduct:
+  guardrails:
+    - "Will not access external systems without explicit permission"
+    - "Will escalate to human when confidence is below threshold"
+    - "Will not fabricate information — only answers from knowledge base"
+    - "Max 50 LLM calls per minute"
+  failure_protocol: "report_and_pause"
+
+debug:
+  enabled: true
+  interface: "http"
+  auth: true
+
+cost_estimate:
+  llm_cost_per_task: "~$0.02 (Claude Sonnet)"
+  typical_monthly_llm: "~$50 for 2500 tickets/month"
